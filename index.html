@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sharon Marine S.A. – Fuel & Commodity Trading</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sharon Marine S.A. is an independent fuel and commodity trading company based in Panama, supplying refined products and marine fuels across the Caribbean and Latin America." />
+  <style>
+    :root {
+      --bg-dark: #050814;
+      --bg-section: #0b1020;
+      --bg-card: #11172b;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20,184,166,0.12);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --danger: #f97373;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Layout utility */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(5, 8, 20, 0.95);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .brand-text strong {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-main);
+      transition: background 0.15s ease, transform 0.15s ease,
+        border-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #14b8a6);
+      box-shadow: 0 0 20px rgba(34,197,94,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(34,197,94,0.45);
+    }
+
+    .btn-outline {
+      border-color: var(--border-subtle);
+      background: rgba(15,23,42,0.7);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(15,23,42,0.95);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15,23,42,0.9);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 18px;
+      height: 2px;
+      background: var(--text-main);
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background: var(--text-main);
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      top: 5px;
+    }
+
+    @media (max-width: 860px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: rgba(5,8,20,0.98);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.75rem 1.25rem 1rem;
+      }
+
+      .nav-cta {
+        margin-top: 0.5rem;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 0, rgba(56,189,248,0.16), transparent 55%),
+        radial-gradient(circle at 80% 10%, rgba(34,197,94,0.16), transparent 55%),
+        linear-gradient(to bottom, rgba(15,23,42,0.5), rgba(15,23,42,1));
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .eyebrow span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(34,197,94,0.8);
+    }
+
+    h1.hero-title {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (min-width: 1100px) {
+      h1.hero-title {
+        font-size: 2.7rem;
+      }
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #22c55e, #06b6d4, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 34rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta span strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .hero-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Hero side card */
+    .hero-card {
+      position: relative;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 65%);
+      border: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.3rem;
+      box-shadow: 0 22px 50px rgba(15,23,42,0.85);
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-chip {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--text-muted);
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-metric {
+      padding: 0.6rem 0.65rem;
+      border-radius: 0.9rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(31,41,55,0.9);
+    }
+
+    .hero-metric-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-metric-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-metric-tag {
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-top: 0.13rem;
+    }
+
+    .product-strip {
+      border-radius: 0.9rem;
+      padding: 0.55rem 0.65rem;
+      border: 1px dashed rgba(55,65,81,0.9);
+      background: rgba(15,23,42,0.9);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .product-pill {
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.85);
+      font-size: 0.7rem;
+      color: var(--text-main);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0 2.5rem;
+    }
+
+    section:nth-of-type(even) {
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title-block {
+      max-width: 30rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-lead {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 18rem;
+      text-align: right;
+    }
+
+    @media (max-width: 720px) {
+      .section-header {
+        align-items: flex-start;
+      }
+      .section-note {
+        text-align: left;
+      }
+    }
+
+    /* Cards / grids */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 1000px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      border-radius: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 1rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at top, rgba(34,197,94,0.08), transparent 60%);
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .card-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .card-footer {
+      margin-top: 0.6rem;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(45,212,191,0.35);
+      color: var(--accent);
+    }
+
+    /* Two-column content block */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .list-rows {
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .list-row-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .list-row-body {
+      color: var(--text-muted);
+    }
+
+    /* Table */
+    .table-wrapper {
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      background: var(--bg-card);
+      font-size: 0.8rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(15,23,42,0.95);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15,23,42,0.8);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: rgba(15,23,42,0.45);
+    }
+
+    tbody tr:hover {
+      background: rgba(15,23,42,0.95);
+    }
+
+    /* Contact section */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15,23,42,0.95);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.4);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-row-inline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-footnote {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Badge list */
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      font-size: 0.7rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 0.12rem 0.6rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .badge-accent {
+      border-color: rgba(34,197,94,0.5);
+      color: var(--accent);
+      background: rgba(34,197,94,0.08);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem 0 1.75rem;
+      background: #020617;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- Replace this with your logo image if desired -->
+        <div class="brand-logo">SM</div>
+        <div class="brand-text">
+          <strong>SHARON MARINE S.A.</strong>
+          <span>Fuel & Commodity Trading</span>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#company">Company</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#regions">Regions</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="#contact" class="btn btn-outline">Download company profile</a>
+          <a href="#contact" class="btn btn-primary">Contact trading desk</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">
+            <span></span>
+            Independent fuel trading hub – Panama
+          </div>
+          <h1 class="hero-title">
+            Integrated <span class="highlight">fuel & commodity</span><br />
+            supply across the Caribbean & Latin America.
+          </h1>
+          <p class="hero-subtitle">
+            Sharon Marine S.A. is a Panama-based trading and logistics company supplying refined petroleum products and marine fuels to utilities, distributors, and industrial clients throughout the region.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#services" class="btn btn-primary">
+              Explore our services →
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              Speak with our traders
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span><span class="hero-meta-dot"></span><strong>Established 1995</strong> · privately held</span>
+            <span><span class="hero-meta-dot"></span>Physical cargos: Caribbean, Central & South America</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Key metrics">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Core trading snapshot</div>
+              <div class="hero-chip">Illustrative overview – editable</div>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-metric">
+              <div class="hero-metric-label">Typical cargo sizes</div>
+              <div class="hero-metric-value">5,000 – 50,000 MT</div>
+              <div class="hero-metric-tag">Spot & term contracts</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-label">Primary products</div>
+              <div class="hero-metric-value">EN590, ULSD, HFO</div>
+              <div class="hero-metric-tag">+ naphtha & others</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-label">Trading windows</div>
+              <div class="hero-metric-value">Americas time zones</div>
+              <div class="hero-metric-tag">Panama City hub</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-label">Price benchmarks</div>
+              <div class="hero-metric-value">Platts & Argus</div>
+              <div class="hero-metric-tag">plus market differentials</div>
+            </div>
+          </div>
+
+          <div class="product-strip">
+            Typical product portfolio:
+            <span class="product-pill">EN590 diesel 10 ppm</span>
+            <span class="product-pill">ULSD / marine gasoil</span>
+            <span class="product-pill">Fuel oil & HFO</span>
+            <span class="product-pill">Naphtha / reformate</span>
+            <span class="product-pill">Gasoline components</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Company section -->
+    <section id="company">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Company</div>
+            <h2 class="section-title">Who we are</h2>
+            <p class="section-lead">
+              Sharon Marine S.A. is an independent fuel and commodity trading company incorporated in Panama, focused on delivering reliable supply solutions to utilities, distributors, and industrial clients across the Caribbean and Latin America.
+            </p>
+          </div>
+          <p class="section-note">
+            We operate as a lean, relationship-driven trading house: short decision lines, direct access to senior traders, and transparent communication from enquiry to post-delivery.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="list-rows">
+            <div>
+              <div class="list-row-label">Our focus</div>
+              <div class="list-row-body">
+                We specialize in refined petroleum products and marine fuels. Typical flows include diesel EN590 and ULSD 10 ppm for power plants and road transport, marine gasoil and fuel oil for shipping, and selected light ends such as gasoline components and naphtha.
+              </div>
+            </div>
+            <div>
+              <div class="list-row-label">How we work</div>
+              <div class="list-row-body">
+                Depending on client requirements, we structure supply on a spot or term basis, under standard INCOTERMS® conditions and internationally recognized banking instruments. We coordinate vessels, storage, and documentation so clients can concentrate on their core operations.
+              </div>
+            </div>
+            <div>
+              <div class="list-row-label">Clients we serve</div>
+              <div class="list-row-body">
+                Our client base includes power utilities, industrial plants, fuel distributors, bunkering companies, and government-linked entities requiring secure and compliant supply solutions.
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table aria-label="Key facts">
+              <thead>
+                <tr>
+                  <th>Key fact</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Legal entity</td>
+                  <td>Sharon Marine S.A., Panama</td>
+                </tr>
+                <tr>
+                  <td>Business type</td>
+                  <td>Fuel & commodity trading and logistics</td>
+                </tr>
+                <tr>
+                  <td>Core products</td>
+                  <td>EN590, ULSD, marine gasoil, fuel oil, naphtha, gasoline components</td>
+                </tr>
+                <tr>
+                  <td>Regions</td>
+                  <td>Caribbean, Central America, northern South America</td>
+                </tr>
+                <tr>
+                  <td>Clients</td>
+                  <td>Utilities, distributors, industrial & marine customers</td>
+                </tr>
+                <tr>
+                  <td>Banking</td>
+                  <td>Top-tier regional and international banks (details on request)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services section -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Services</div>
+            <h2 class="section-title">Integrated fuel supply & logistics</h2>
+            <p class="section-lead">
+              From product sourcing to delivery at your terminal or berth, we manage each link in the chain with attention to risk, quality, and timing.
+            </p>
+          </div>
+          <p class="section-note">
+            Below is a high-level overview. A detailed capabilities brochure and sample supply structures are available upon request.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-tag">Physical trading</div>
+            <h3 class="card-title">Refined products & marine fuels</h3>
+            <p class="card-body">
+              Sourcing and delivering liquid fuels from established producers and storage hubs, matched to your technical specifications and delivery constraints.
+            </p>
+            <ul class="card-list">
+              <li>EN590 diesel / ULSD 10 ppm</li>
+              <li>Marine gasoil & fuel oil</li>
+              <li>Naphtha & gasoline components</li>
+              <li>Jet fuel / special grades on request</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill">Incoterms CIF / FOB / DAP</span>
+              <span>Spot & term structures</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Marine logistics</div>
+            <h3 class="card-title">Vessel, barge & terminal coordination</h3>
+            <p class="card-body">
+              Coordination of ship or barge supply, line-ups and laytime, with attention to local port practices and operational safety.
+            </p>
+            <ul class="card-list">
+              <li>Handysize & MR cargoes</li>
+              <li>Ship-to-ship & shore deliveries</li>
+              <li>Port agent and surveyor coordination</li>
+              <li>Demurrage and claims handling</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill">Regional port network</span>
+              <span>End-to-end visibility</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Power & industry</div>
+            <h3 class="card-title">Supply solutions for utilities</h3>
+            <p class="card-body">
+              Structuring fuel deliveries that align with power-plant dispatch, storage capacity, and emission requirements.
+            </p>
+            <ul class="card-list">
+              <li>Diesel and HFO for engine plants</li>
+              <li>Regular liftings with agreed windows</li>
+              <li>Support on spec selection and emissions</li>
+              <li>Coordination with plant operators</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill">Tailored to each asset</span>
+              <span>Technical collaboration</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Risk & pricing</div>
+            <h3 class="card-title">Market-linked price structures</h3>
+            <p class="card-body">
+              Transparent index-based pricing with clear differentials and, where required, risk-management tools provided via banking partners.
+            </p>
+            <ul class="card-list">
+              <li>Platts / Argus-linked formulae</li>
+              <li>Differentials agreed per route & grade</li>
+              <li>Credit and payment terms via banks</li>
+              <li>Structured deals reviewed case by case</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill">Index transparency</span>
+              <span>Credit-vetted counterparties</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Advisory</div>
+            <h3 class="card-title">Supply chain & infrastructure</h3>
+            <p class="card-body">
+              Support for clients reviewing fuel supply strategy, storage infrastructure, or new fuel options in island and coastal markets.
+            </p>
+            <ul class="card-list">
+              <li>Supply-chain mapping & options</li>
+              <li>Terminal and mooring constraints</li>
+              <li>Fuel quality vs. engine requirements</li>
+              <li>Commercial and regulatory context</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill">Project-based engagements</span>
+              <span>Non-exclusive advisory</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Documentation</div>
+            <h3 class="card-title">Contracting & trade support</h3>
+            <p class="card-body">
+              Standardized documentation aligned with international practices and local requirements to streamline closing and execution.
+            </p>
+            <ul class="card-list">
+              <li>Contracts under English law or local law</li>
+              <li>Standard trade and terminal documents</li>
+              <li>Shipment and customs documentation</li>
+              <li>Coordination with banks and insurers</li>
+            </ul>
+            <div class="card-footer">
+              <span class="pill">Efficient back-office</span>
+              <span>From deal to discharge</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regions -->
+    <section id="regions">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Regions</div>
+            <h2 class="section-title">Where we operate</h2>
+            <p class="section-lead">
+              Sharon Marine S.A. focuses on short- and medium-haul trades within the Americas, leveraging Panama as a central point for flows between producers, storage hubs, and end-users.
+            </p>
+          </div>
+          <p class="section-note">
+            Contact us to discuss specific ports, terminals, and storage facilities. We regularly work with local partners for port services, surveys, and coastal distribution.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="list-rows">
+            <div>
+              <div class="list-row-label">Core area – Caribbean</div>
+              <div class="list-row-body">
+                We are active across the wider Caribbean basin, supplying islands and coastal terminals. Typical destinations include the ABC islands, other Dutch Caribbean territories, Dominican Republic, and selected ports in the region.
+              </div>
+            </div>
+            <div>
+              <div class="list-row-label">Central America & Panama hub</div>
+              <div class="list-row-body">
+                Panama is our natural hub, linking Caribbean trades with Central and South American demand. We work with established terminals and port facilities to manage imports, exports, and transit flows.
+              </div>
+            </div>
+            <div>
+              <div class="list-row-label">Northern South America</div>
+              <div class="list-row-body">
+                We support customers in northern South America, particularly coastal markets with engine-based power generation, industrial demand, or bunkering activity.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="table-wrapper" aria-label="Illustrative regional flows">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Flow type</th>
+                    <th>Example</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Utility supply</td>
+                    <td>Diesel EN590 to island power plant</td>
+                    <td>Regular liftings with agreed volume range</td>
+                  </tr>
+                  <tr>
+                    <td>Industrial</td>
+                    <td>ULSD to coastal industrial client</td>
+                    <td>Delivered at terminal storage or truck rack</td>
+                  </tr>
+                  <tr>
+                    <td>Marine</td>
+                    <td>MGO / fuel oil to bunkering operator</td>
+                    <td>Ship-to-ship or shore deliveries</td>
+                  </tr>
+                  <tr>
+                    <td>Trading</td>
+                    <td>Product swaps and back-to-back deals</td>
+                    <td>Index-linked; counterparties credit-approved</td>
+                  </tr>
+                  <tr>
+                    <td>Project</td>
+                    <td>Fuel supply for new generation asset</td>
+                    <td>Support from feasibility to first fuel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="form-footnote" style="margin-top:0.7rem;">
+              The above examples are indicative only and do not constitute an offer. Actual routes, ports, and products depend on market conditions, counterparties, and compliance checks at the time of enquiry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliance -->
+    <section id="compliance">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Compliance</div>
+            <h2 class="section-title">Know-your-counterparty & trade governance</h2>
+            <p class="section-lead">
+              We operate under a risk-aware, compliance-driven approach, aligned with applicable international sanctions, AML/CFT standards, and banking requirements.
+            </p>
+          </div>
+          <p class="section-note">
+            Sharon Marine S.A. trades only with counterparties that successfully pass our onboarding checks and the requirements of our banking partners.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="cards-grid">
+            <article class="card">
+              <div class="card-tag">KYC / KYB</div>
+              <h3 class="card-title">Counterparty due diligence</h3>
+              <p class="card-body">
+                Prior to onboarding, counterparties complete a standardized questionnaire and provide corporate documentation to verify ownership, control, and business activities.
+              </p>
+              <ul class="card-list">
+                <li>Corporate registration and ownership details</li>
+                <li>Directors and authorized signatories</li>
+                <li>Registered and operational addresses</li>
+                <li>Scope of business and expected activity</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-tag">Sanctions & AML</div>
+              <h3 class="card-title">Screening & monitoring</h3>
+              <p class="card-body">
+                We screen counterparties and, where applicable, vessels against international sanctions lists and watchlists, and we monitor trade patterns for anomalies.
+              </p>
+              <ul class="card-list">
+                <li>Sanctions list screening (UN, EU, OFAC and others as applicable)</li>
+                <li>Adverse media checks</li>
+                <li>Transaction pattern review</li>
+                <li>Escalation procedures for higher-risk cases</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-tag">Banking & documentation</div>
+              <h3 class="card-title">Alignment with financial institutions</h3>
+              <p class="card-body">
+                Trades are typically supported by recognized banking instruments. Structures are agreed case-by-case in line with bank policies and the credit profile of the counterparty.
+              </p>
+              <ul class="card-list">
+                <li>Standard payment terms subject to approval</li>
+                <li>Letters of credit and related instruments</li>
+                <li>Clear documentary requirements</li>
+                <li>Close coordination with bank counterparties</li>
+              </ul>
+            </article>
+          </div>
+
+          <div>
+            <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Onboarding information</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              If you wish to onboard with Sharon Marine S.A. as a supplier, buyer, or service provider, please contact us via the form below and indicate:
+            </p>
+            <ul class="card-list" style="margin-top:0.45rem;">
+              <li>Whether you are acting as principal, agent, bank, or advisor</li>
+              <li>The type of products or services you are interested in</li>
+              <li>Jurisdictions where your company is incorporated and operates</li>
+              <li>Approximate expected annual volume and trade pattern</li>
+            </ul>
+
+            <div class="badge-list">
+              <span class="badge badge-accent">Risk-aware approach</span>
+              <span class="badge">Independent trading house</span>
+              <span class="badge">Regional market experience</span>
+              <span class="badge">Bank-aligned procedures</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Contact the Sharon Marine trading desk</h2>
+            <p class="section-lead">
+              For trade enquiries, onboarding, or further information about our capabilities, please use the contact form or reach us directly via email or telephone.
+            </p>
+          </div>
+          <p class="section-note">
+            The details below are placeholders. Replace them with your official corporate contact information before publishing this site.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div>
+            <!-- Simple static form; you can change action to your own endpoint or mailto: link -->
+            <form action="mailto:info@sharonmarine-pa.com" method="post" enctype="text/plain">
+              <div class="form-row-inline">
+                <div>
+                  <label for="name">Name *</label>
+                  <input id="name" name="Name" type="text" required />
+                </div>
+                <div>
+                  <label for="company">Company</label>
+                  <input id="company" name="Company" type="text" />
+                </div>
+              </div>
+
+              <div class="form-row-inline">
+                <div>
+                  <label for="email">Email *</label>
+                  <input id="email" name="Email" type="email" required />
+                </div>
+                <div>
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="Phone" type="tel" />
+                </div>
+              </div>
+
+              <div class="form-row-inline">
+                <div>
+                  <label for="role">You are contacting us as</label>
+                  <select id="role" name="Role">
+                    <option value="">Please select</option>
+                    <option value="buyer">Buyer / off-taker</option>
+                    <option value="supplier">Supplier</option>
+                    <option value="bank">Bank / financial institution</option>
+                    <option value="advisor">Advisor / consultant</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="region">Main region of interest</label>
+                  <select id="region" name="Region">
+                    <option value="">Please select</option>
+                    <option value="caribbean">Caribbean</option>
+                    <option value="central-america">Central America</option>
+                    <option value="south-america">South America</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message">Enquiry *</label>
+                <textarea id="message" name="Message" required placeholder="Please include product, volume, delivery window, port/terminal, and any relevant technical or commercial details."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:0.3rem;">
+                Send enquiry
+              </button>
+
+              <p class="form-footnote">
+                By contacting us you confirm that you are authorized to share the information provided and that it is accurate to the best of your knowledge.
+              </p>
+            </form>
+          </div>
+
+          <div>
+            <h3 style="font-size:0.95rem; margin-bottom:0.45rem;">Registered office (example)</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Sharon Marine S.A.<br />
+              Business Tower, Ave. Example 1234<br />
+              Panama City, Republic of Panama<br />
+            </p>
+
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.7rem;">
+              Trading desk (example):<br />
+              Tel: +507 000 0000<br />
+              Email: <a href="mailto:trading@sharonmarine-pa.com">trading@sharonmarine-pa.com</a>
+            </p>
+
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.7rem;">
+              General enquiries:<br />
+              Email: <a href="mailto:info@sharonmarine-pa.com">info@sharonmarine-pa.com</a>
+            </p>
+
+            <div class="badge-list">
+              <span class="badge">Business hours: 09:00 – 18:00 (Panama)</span>
+              <span class="badge">Primary language: English / Spanish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        © <span id="year"></span> Sharon Marine S.A. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#company">Company</a>
+        <a href="#services">Services</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector(".nav-toggle");
+    const nav = document.querySelector("header nav");
+
+    navToggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+
+    // Close mobile nav when clicking a link
+    nav.addEventListener("click", (e) => {
+      if (e.target.tagName === "A" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+      }
+    });
+
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
